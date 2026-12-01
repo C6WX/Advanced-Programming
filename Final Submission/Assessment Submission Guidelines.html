@@ -1,0 +1,831 @@
+<script class="bb-embedded-html bb-auto-resize" type="text/javascript">
+  document.documentElement.style.height = 0;
+  var resizeFunc = () => {
+    var height = document.documentElement.scrollHeight;
+    var source = new URL(document.referrer).origin;
+    var w = window;
+    while (w !== top) {
+      w = w.parent;
+      w.postMessage({ type: 'bb-auto-resize', height }, source);
+    }
+  }
+  window.addEventListener('load', resizeFunc);
+  window.addEventListener('resize', resizeFunc);
+</script><!DOCTYPE html>
+<html>
+<head>
+<title>Asessment Guidelines.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="games-development-pathway-assessment-guidelines">Games Development Pathway Assessment Guidelines</h1>
+<p>These guidelines must be followed when submitting assignments for the Game Development pathway. They ensure that your work is accessible for marking and reflects industry-standard practices such as version control, clear documentation, and collaborative development workflows.</p>
+<p>These expectations are introduced during <strong>launch week</strong> and reinforced during <strong>task briefings</strong>. If you are unsure about any part of the submission process, contact the <a href="mailto:assad.bokhari@uca.ac.uk">Course Lead Leader</a>.</p>
+<hr>
+<h2 id="submission-overview">Submission Overview</h2>
+<p>All students <strong>must submit a single file</strong> as their Development Commentary to myUCA. You can choose one of the following formats:</p>
+<h3 id="accepted-formats">Accepted Formats:</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.html</code></td>
+<td>A self-contained HTML file with embedded images, videos, and content.</td>
+</tr>
+<tr>
+<td><code>link.md</code></td>
+<td>A file containing a link to a publicly hosted Git repository with a <code>README.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="do-not-submit">Do Not Submit:</h3>
+<ul>
+<li><code>.doc</code>, <code>.docx</code>, <code>.odf</code>, <code>.pages</code>, or similar word processing files.</li>
+<li>Do not incorrectly name the file such as <code>123456_StudentName_UnitName.md.html</code>.</li>
+<li>Multiple scattered files or folders.</li>
+<li>Private repositories or restricted links.</li>
+<li>Builds hosted on cloud storage platforms such as <strong>OneDrive</strong>, <strong>Dropbox</strong>, or <strong>Google Drive</strong>.</li>
+</ul>
+<h3 id="builds">Builds</h3>
+<ul>
+<li>
+<p>All game builds <strong>must be publicly accessible</strong> via an appropriate platform.</p>
+</li>
+<li>
+<p>Acceptable platforms include but not limited to:</p>
+<ul>
+<li><a href="https://itch.io/"><strong>itch.io</strong></a></li>
+<li><a href="https://github.com/"><strong>GitHub Releases</strong></a></li>
+<li><a href="https://play.google.com/"><strong>Google Play</strong></a> (for mobile builds, if applicable)</li>
+</ul>
+</li>
+<li>
+<p>Do <strong>not</strong> use cloud storage services like OneDrive, Dropbox, Google Drive, or iCloud to host builds. These often require login permissions or expire.</p>
+</li>
+</ul>
+<h3 id="if-using-github-or-any-git-hosting">If Using GitHub (or any Git hosting):</h3>
+<ul>
+<li>
+<p>Your repository <strong>must be public</strong> — we cannot request access or open private links.</p>
+</li>
+<li>
+<p>Make sure your repository includes:</p>
+<ul>
+<li>Working links to <strong>builds</strong>, <strong>project files</strong>, and <strong>video demonstrations</strong>.</li>
+<li>A structured <code>README.md</code> that documents each task.</li>
+</ul>
+</li>
+<li>
+<p>Ensure <strong>all assets and builds</strong> are either included in the repository or clearly linked externally via an approved platform.</p>
+</li>
+<li>
+<p>Test your links before submitting — <strong>no broken or permission-locked links</strong>.</p>
+</li>
+</ul>
+<hr>
+<h2 id="development-commentary">Development Commentary</h2>
+<h3 id="what-is-a-development-commentary">What Is A Development Commentary?</h3>
+<p>Each unit on the Game Development pathway requires you to keep a Development Commentary, submitted as a single document. It is used to:</p>
+<ul>
+<li>Document your development process</li>
+<li>Reference required components (e.g. files, builds, videos)</li>
+</ul>
+<p>Each unit's tasks must be documented in the same file, structured clearly for assessment.</p>
+<h3 id="how-do-i-make-a-development-commentary">How Do I Make A Development Commentary?</h3>
+<p>You must submit either:</p>
+<ul>
+<li>A self-contained <code>.html</code> file</li>
+<li>A public Git repository with a <code>README.md</code></li>
+</ul>
+<p><strong>DO NOT</strong> submit <code>.doc</code>, <code>.docx</code>, <code>.odf</code>, <code>.pdf</code> or <code>.pages</code>. These can cause formatting issues across devices.</p>
+<h4 id="markdown-recommended">Markdown (Recommended)</h4>
+<p>Markdown is a lightweight markup language used for writing documentation, readme files, and developer messages (e.g., on GitHub, Discord, Slack).</p>
+<p>We recommend <a href="https://code.visualstudio.com/">VSCode</a> for Markdown editing due to strong syntax highlighting and project support.</p>
+<h4 id="google-docs">Google Docs</h4>
+<p>You may use <a href="https://www.google.co.uk/docs/about/">Google Docs</a> if you install:</p>
+<ul>
+<li><a href="https://workspace.google.com/marketplace/app/code_blocks/100740430168">Code Blocks plugin</a></li>
+<li><a href="https://www.zotero.org/support/google_docs">Zotero extension</a></li>
+</ul>
+<p>Docs can be exported to PDF or HTML, but use caution embedding media.</p>
+<h3 id="how-do-i-manage-references">How Do I Manage References?</h3>
+<h4 id="zotero">Zotero</h4>
+<p><a href="https://www.zotero.org/">Zotero</a> is a free citation manager supporting Harvard referencing, with UCA styles available. It integrates with Google Docs and lets you generate citations by right-clicking a source.</p>
+<h3 id="figures">Figures</h3>
+<p>Figures refer to <strong>any non-body content</strong> used to support your commentary. This includes:</p>
+<ul>
+<li>Images and screenshots</li>
+<li>Diagrams and flowcharts</li>
+<li>Code snippets</li>
+<li>Embedded videos and GIFs</li>
+<li>Graphs and data tables</li>
+<li>Blueprint visual scripting (via screenshot or embed)</li>
+</ul>
+<p>Figures are used to visually communicate your work, support your explanations, or provide supplementary evidence. Figures are a powerful way to visually support your commentary without affecting your word count. They can be used to illustrate:</p>
+<ul>
+<li>External references (e.g., links to YouTube tutorials or dev talks)</li>
+<li>User testing data (tables, graphs, charts)</li>
+<li>Blueprint layouts and visual logic</li>
+<li>Code snippets or technical breakdowns</li>
+<li>UI mockups, scene layouts, or iteration history</li>
+</ul>
+<blockquote>
+<p><strong>Figures do not count toward your word count</strong>, and there is no limit to how many figures you may use, as long as they are relevant and clearly labelled.</p>
+</blockquote>
+<p>You are encouraged to use figures to explain specific things that would otherwise consume space in your word count. For example:</p>
+<ul>
+<li>A breakdown of survey responses as a table</li>
+<li>A screenshot walkthrough of a bug or fix</li>
+<li>A linked or embedded video explaining a setup or tutorial you followed</li>
+</ul>
+<h4 id="figure-formatting-rules">Figure Formatting Rules</h4>
+<p>To ensure clarity and accessibility, all figures must follow these formatting rules:</p>
+<ol>
+<li>
+<p><strong>Figures must be separated from body text.</strong>
+Do <strong>not</strong> place your caption or label on the same line as the figure. It must appear <strong>directly underneath</strong> the figure on its own line.</p>
+</li>
+<li>
+<p><strong>Each figure must be numbered and clearly labelled.</strong>
+Use the format:
+<code>*Figure X: Description of figure contents*</code>
+You may italicise the description for clarity, but this is optional.</p>
+</li>
+<li>
+<p><strong>Figure numbers must be sequential and consistent.</strong>
+Label figures in the order they appear (e.g., Figure 1, Figure 2, Figure 3). Refer to them in your body text using this label (e.g., “as shown in Figure 3”).</p>
+</li>
+<li>
+<p><strong>Code snippets are considered figures.</strong>
+Use proper formatting (e.g., triple backticks in Markdown or Code Blocks in Google Docs), and follow the same captioning and numbering system.</p>
+</li>
+</ol>
+<h4 id="figure-example">Figure Example</h4>
+<p>Correct usage of a figure in Markdown or HTML:</p>
+<pre class="hljs"><code><div>![<span class="hljs-string">Example</span>](<span class="hljs-link">https://beforesandafters.com/wp-content/uploads/2021/05/Welcome-to-Unreal-Engine-5-Early-Access-11-16-screenshot.png</span>)
+
+<span class="hljs-emphasis">*Figure 3: Unreal packaging menu interface.*</span>
+</div></code></pre>
+<blockquote>
+<p>Note how the image and its caption are <strong>on separate lines</strong>. The figure is clearly numbered and described, and could be referenced in the main text.</p>
+</blockquote>
+<p><img src="https://beforesandafters.com/wp-content/uploads/2021/05/Welcome-to-Unreal-Engine-5-Early-Access-11-16-screenshot.png" alt="Example"></p>
+<p><em>Figure 3: Unreal packaging menu interface.</em></p>
+<h4 id="figure-misuse-examples-do-not-do-these">Figure Misuse Examples (Do Not Do These)</h4>
+<p>Placing the label on the same line:</p>
+<pre class="hljs"><code><div>![<span class="hljs-string">Example</span>](<span class="hljs-link">url</span>) <span class="hljs-emphasis">*Figure 3: This is incorrect formatting*</span>
+</div></code></pre>
+<p>Forgetting to label the figure:</p>
+<pre class="hljs"><code><div>![<span class="hljs-string">Example</span>](<span class="hljs-link">url</span>)
+</div></code></pre>
+<p>Using a figure without referencing or explaining it:</p>
+<pre class="hljs"><code><div>![<span class="hljs-string">Chart</span>](<span class="hljs-link">url</span>)
+
+(No explanation in surrounding text)
+</div></code></pre>
+<h4 id="code">Code</h4>
+<p>Include code snippets in your commentary. <strong>Do not use screenshots of code.</strong> Screenshots reduce legibility and prevent testing.</p>
+<h5 id="code-snippet-example">Code Snippet Example:</h5>
+<pre class="hljs"><code><div><span class="hljs-keyword">using</span> UnityEngine;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">HelloWorld</span> : <span class="hljs-title">MonoBehaviour</span> 
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Start</span>(<span class="hljs-params"></span>)</span> 
+    {
+        Debug.Log(<span class="hljs-string">"Hello World!"</span>);
+    }
+}
+</div></code></pre>
+<h4 id="blueprints">Blueprints</h4>
+<p>Use <a href="https://blueprintue.com/">BlueprintUE</a> and embed your logic:</p>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"https://blueprintue.com/render/pboamojr/"</span> <span class="hljs-attr">style</span>=<span class="hljs-string">"width:100%; height:560px; border:none;"</span> <span class="hljs-attr">allowfullscreen</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+</div></code></pre>
+<h3 id="word-counts">Word Counts</h3>
+<p>Each Development Commentary may have a target or required word count set in the assignment brief. To ensure fairness, you are allowed to go <strong>±10%</strong> around the stated word count without penalty.</p>
+<p>For example, if the word count is 2,000 words, acceptable submissions range from <strong>1,800 to 2,200 words</strong>.</p>
+<p>To ensure consistency, <strong>only the core written content</strong> will contribute to this count.</p>
+<p>The following <strong>DO NOT COUNT</strong> toward the word count:</p>
+<ul>
+<li><strong>Figure captions or descriptions</strong></li>
+<li><strong>Headings and subheadings</strong></li>
+<li><strong>Embedded code snippets</strong></li>
+<li><strong>Embedded Blueprints</strong></li>
+<li><strong>Tables and Diagrams Containing Text</strong></li>
+<li><strong>Bibliographies or reference lists</strong></li>
+<li><strong>Asset declarations</strong></li>
+</ul>
+<h3 id="bibliographies-citations--declared-assets">Bibliographies, Citations &amp; Declared Assets</h3>
+<h4 id="inline-citations--bibliography">Inline Citations &amp; Bibliography</h4>
+<p>All research and references must be properly cited using <a href="https://mylibrary.uca.ac.uk/referencing"><strong>UCA's Harvard referencing style</strong></a>. This applies to both:</p>
+<ul>
+<li><strong>Inline citations</strong> (within your commentary)</li>
+<li><strong>Final bibliography/reference list</strong> (at the end of your document)</li>
+</ul>
+<p>You can use tools like <a href="https://www.zotero.org/">Zotero</a> to manage your references and generate correctly formatted entries. Failure to cite sources may result in lower marks under the <strong>Research</strong> and <strong>Professionalism</strong> criteria and could constitute academic misconduct.</p>
+<p>Example inline citation:</p>
+<blockquote>
+<p>This method is commonly used in game AI systems (Rollings &amp; Adams, 2003).</p>
+</blockquote>
+<p>Example bibliography entry:</p>
+<blockquote>
+<p>Rollings, A. and Adams, E. (2003) <em>Andrew Rollings and Ernest Adams on Game Design</em>. New Riders Publishing.</p>
+</blockquote>
+<h4 id="declared-assets">Declared Assets</h4>
+<p>You must include a <strong>Declared Assets</strong> section in your Development Commentary if you used <strong>any of the following</strong>:</p>
+<ul>
+<li>Assets (e.g. 3D models, textures, sound effects) <strong>not made by you</strong></li>
+<li>Code/scripts sourced elsewhere</li>
+<li>Text, diagrams, or documentation partially or fully generated with <strong>AI tools</strong></li>
+<li><strong>AI-assisted images</strong>, textures, or design elements</li>
+</ul>
+<p>Clearly list what was used and where it came from. Be honest and transparent — declared assets <strong>will not automatically reduce your grade</strong> but failing to declare them may be considered plagiarism.</p>
+<p>Example:</p>
+<blockquote>
+<p><strong>Declared Assets:</strong></p>
+<ul>
+<li>“Sci-Fi Wall Texture” by Kenney.nl (CC0)</li>
+<li>DialogueScript.csv created using ChatGPT 4.0</li>
+<li>Idle.fbx downloaded from Mixamo</li>
+</ul>
+</blockquote>
+<p>AI-generated material must always be acknowledged — this includes code suggestions, visual content, or text drafted or revised by tools like ChatGPT, GitHub Copilot, DALL·E, etc.</p>
+<hr>
+<h2 id="documentation">Documentation</h2>
+<h3 id="what-is-project-documentation">What Is Project Documentation?</h3>
+<p>In addition to your Development Commentary, <strong>you are expected to maintain project documentation</strong>. This refers to the technical, creative, and procedural notes that accompany your project. It should explain:</p>
+<ul>
+<li>How your project works</li>
+<li>How others can build, run, or test it</li>
+<li>Key design or development decisions</li>
+<li>Instructions for users, testers, or collaborators</li>
+</ul>
+<p>This is a standard expectation in industry and part of working in a team or delivering professional builds.</p>
+<h3 id="writing-guidance">Writing Guidance</h3>
+<p>Effective documentation should be:</p>
+<ul>
+<li><strong>Clear</strong> – use short, direct sentences</li>
+<li><strong>Structured</strong> – break content into logical sections with headings and bullet points</li>
+<li><strong>Actionable</strong> – provide step-by-step instructions or setup steps</li>
+<li><strong>Contextual</strong> – explain the purpose or logic behind key systems or code</li>
+</ul>
+<p>Use a <strong>second-person tone</strong> (“you”) when giving instructions. Keep explanations concise, and use inline formatting for code and file paths like <code>GameManager.cs</code> or <code>Assets/Blueprints/</code>.</p>
+<p>Example:</p>
+<blockquote>
+<p>You’ll need to install Unreal Engine 5.3 and enable Lumen under Project Settings. The <code>LevelManager</code> blueprint uses a state machine to transition game phases.</p>
+</blockquote>
+<h3 id="tools-for-writing-or-generating-documentation">Tools for Writing or Generating Documentation</h3>
+<p>You are encouraged to write documentation manually, but you can use tools to <strong>support and speed up</strong> the process. These include both traditional and AI-assisted options.</p>
+<table>
+<thead>
+<tr>
+<th>Tool / Method</th>
+<th>Purpose</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Markdown (<code>.md</code>) with AI Assistants (e.g. ChatGPT, Copilot)</strong></td>
+<td>Lightweight, editable documentation with optional AI support</td>
+<td><em>Recommended</em> – Combine <code>.md</code> files in Git with AI-assisted drafting. Must declare any AI usage.</td>
+</tr>
+<tr>
+<td><strong>Doxygen</strong></td>
+<td>Generate docs from code comments</td>
+<td>Great for larger codebases with good inline comments</td>
+</tr>
+<tr>
+<td><strong>Unreal Blueprint Comments</strong></td>
+<td>Visual annotation</td>
+<td>Helps markers and teammates understand logic visually</td>
+</tr>
+<tr>
+<td><strong>Other Generators (e.g. DocFX, Sphinx)</strong></td>
+<td>Language-specific documentation automation</td>
+<td>More advanced, used in industry pipelines</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Always <strong>review and edit</strong> auto-generated or AI-assisted content to ensure accuracy and clarity. Any AI-generated documentation must be listed under your <em>Declared Assets</em>.</p>
+</blockquote>
+<h3 id="where-should-i-write-documentation">Where Should I Write Documentation?</h3>
+<p>Your project documentation must be stored in a <strong>publicly accessible</strong> location and linked in your Development Commentary. Common industry-standard options include:</p>
+<h4 id="markdown-files-recommended">Markdown Files (Recommended)</h4>
+<p>Use <code>.md</code> files inside your Git repository to keep your documentation organised and accessible. Common examples include:</p>
+<ul>
+<li><code>README.md</code> — your development commentary</li>
+<li><code>DOCS.md</code> - your documentation overview and links</li>
+<li><code>INSTALL.md</code> — installation or setup instructions</li>
+<li><code>USAGE.md</code> — interaction or testing instructions</li>
+<li><code>KNOWN_ISSUES.md</code> — bugs, limitations, or workarounds</li>
+<li><code>PLAYER.md</code> — brief explanations of key scripts and logic for specific namespaces or systems</li>
+</ul>
+<p>Markdown is preferred for its <strong>simplicity</strong>, <strong>version control compatibility</strong>, and <strong>widespread industry use</strong>.</p>
+<h4 id="confluence">Confluence</h4>
+<p><a href="https://www.atlassian.com/software/confluence">Confluence</a> is a collaborative documentation tool widely used in studios and companies. You may use a free version and provide a public view link if needed.</p>
+<h4 id="notion">Notion</h4>
+<p><a href="https://www.notion.so/">Notion</a> is another common platform for documenting game and software projects. You may create a project dashboard, dev log, or technical breakdown in Notion — but it must be publicly viewable and linked clearly.</p>
+<h4 id="unreal-blueprints">Unreal Blueprints</h4>
+<p>If you are using Unreal Engine Blueprints, <strong>you must include comments</strong> that explain the usage, purpose, and logic of your blueprint scripts.</p>
+<blockquote>
+<p>Think of blueprint comments as your in-editor documentation — they help tutors, teammates, and industry professionals understand your work at a glance.</p>
+</blockquote>
+<p>Tips for Blueprint commenting:</p>
+<ul>
+<li>Use <strong>comment boxes</strong> to label sections of logic (e.g. “Player Input Handling” or “Damage Calculation”)</li>
+<li>Add <strong>brief descriptions</strong> above custom functions, macros, or event graphs</li>
+</ul>
+<h3 id="minimum-documentation-requirements">Minimum Documentation Requirements</h3>
+<p>At a minimum, your project documentation <strong>must include</strong>:</p>
+<ul>
+<li><strong>Installation or setup instructions</strong> – how to run or build the project</li>
+<li><strong>Required dependencies and tools</strong> – e.g. Unreal version, Unity packages, plugins</li>
+<li><strong>Known issues or limitations</strong> – bugs, unsupported features, or workarounds</li>
+<li><strong>Instructions for testing and interaction</strong> – how a user or marker should test or interact with your project</li>
+<li><strong>Basic code documentation</strong> – short explanations of scripts, key systems, or logic used</li>
+</ul>
+<blockquote>
+<p>Think of this as your project’s user manual or handoff document — someone unfamiliar with your work should be able to get started by reading it.</p>
+</blockquote>
+<hr>
+<h2 id="project-files--assets">Project Files &amp; Assets</h2>
+<p>All files must be submitted as accessible links in your Development Commentary. If the assessor cannot open your files, your work may be unaccessible.</p>
+<h3 id="project-files-unity--unreal">Project Files (Unity &amp; Unreal)</h3>
+<h4 id="github-recommended">GitHub (Recommended)</h4>
+<p><a href="https://github.com/">GitHub</a> is industry standard for version control. It allows collaboration, backups, and easier debugging. Not using Git will limit your support options.</p>
+<ul>
+<li><a href="https://www.youtube.com/embed/qpXxcvS-g3g">Git for Unity</a></li>
+<li><a href="https://www.youtube.com/embed/5n2IMqcrRlk">Git for Unreal</a></li>
+<li><a href="https://www.youtube.com/embed/jXsvFfksvd0">GitHub LFS</a></li>
+</ul>
+<blockquote>
+<p>GitHub is free for students via <a href="https://github.com/education">GitHub Education</a></p>
+</blockquote>
+<h4 id="perforce-advanced-unreal-only">Perforce (Advanced Unreal Only)</h4>
+<p><a href="https://www.perforce.com/p/vcs/free-version-control">Helix Core (Perforce)</a> is used in AAA studios. Unreal projects using Perforce <strong>must add the unit leader as a user</strong>.</p>
+<ul>
+<li><a href="https://www.youtube.com/embed/7PRo8gK6SNM">Perforce for Unreal</a></li>
+<li><a href="https://www.youtube.com/embed/GH7gYeiyLLY">How to Add Users</a></li>
+</ul>
+<h3 id="video-demonstrations">Video Demonstrations</h3>
+<p>Use <a href="https://www.youtube.com/">YouTube</a>:</p>
+<ul>
+<li><strong>Unlisted:</strong> Shareable without being public</li>
+<li><strong>Public:</strong> Ideal for showcasing work in a portfolio</li>
+</ul>
+<p>Embed example:</p>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">width</span>=<span class="hljs-string">"560"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"315"</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"https://www.youtube.com/embed/CWwc2FcoLC8"</span> <span class="hljs-attr">frameborder</span>=<span class="hljs-string">"0"</span> <span class="hljs-attr">allowfullscreen</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+</div></code></pre>
+<h3 id="game-builds">Game Builds</h3>
+<h4 id="itchio-recommended">itch.io (Recommended)</h4>
+<p>Use <a href="https://itch.io/">itch.io</a> for public hosting, testing, and showcasing.</p>
+<ul>
+<li><a href="https://www.youtube.com/embed/UuXZnX6cY6A">Unreal to itch.io</a></li>
+<li><a href="https://www.youtube.com/embed/KQkG2KElVxo">Unity to itch.io</a></li>
+</ul>
+<h4 id="github">GitHub</h4>
+<p>You may store builds in your repo (LFS recommended for large files).</p>
+<p>Here is a new section you can insert into the <strong>Games Development Pathway Assessment Guidelines</strong>, titled <strong>“Figures”</strong>, written in the same formal, instructional tone as the rest of your document. It explains figure usage clearly, includes your example, and introduces the formatting rules students should follow:</p>
+<hr>
+<h2 id="marking">Marking</h2>
+<h3 id="how-will-i-be-marked">How Will I Be Marked?</h3>
+<p>You will be assessed across four categories:</p>
+<ul>
+<li><strong>Professionalism</strong> (20%)</li>
+<li><strong>Research</strong> (30%)</li>
+<li><strong>Creativity</strong> (20%)</li>
+<li><strong>Technical</strong> (30%)</li>
+</ul>
+<p>Each category is graded from 0 to 70+ using descriptors:</p>
+<table>
+<thead>
+<tr>
+<th>Grade Band</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-24</td>
+<td>Inadequate / Substandard</td>
+</tr>
+<tr>
+<td>25-39</td>
+<td>Weak / Underdeveloped</td>
+</tr>
+<tr>
+<td>40-59</td>
+<td>Satisfactory / Moderate</td>
+</tr>
+<tr>
+<td>60-69</td>
+<td>Strong / Well-executed</td>
+</tr>
+<tr>
+<td>70-79</td>
+<td>Excellent / Polished</td>
+</tr>
+<tr>
+<td>80+</td>
+<td>Professional Quality</td>
+</tr>
+</tbody>
+</table>
+<h3 id="assessment-criteria">Assessment Criteria</h3>
+<h4 id="professionalism">Professionalism</h4>
+<p>Professionalism is how well you presented your work and the implementation of industry standard workflows. The use of techniques such as screenshots of code, poorly optimised assets or code can affect this marking criteria. Professionalism covers several aspects of the Development Commentary and the the task itself, such as:</p>
+<ul>
+<li>The use of industry standard workflows and software.</li>
+<li>The use of industry standard naming conventions, project organisation and file formats.</li>
+<li>The Development Commentary and Documentation readability and quality.</li>
+</ul>
+<h4 id="research">Research</h4>
+<p>Research is based on the quality of your references, the analysis and implementation for your tasks. Lack of references, collection of data can affect this marking criteria. It is important to reference credible sources to justify your decisions. Research covers several aspects of the Development Commentary such as:</p>
+<ul>
+<li>The quality and variety of references.</li>
+<li>The collection of first hand data through user testing, interviews and questionnaires.</li>
+<li>The analysis of data, research and its implementation.</li>
+</ul>
+<h4 id="creative">Creative</h4>
+<p>Creative is based on approaches to problem solving and originality of outcomes. Completing tasks to the bare minimum criteria or blatantly &quot;copying&quot; online resources can affect this marking criteria. You are encouraged to research and implemented unique ideas, methodologies to demonstrate a high level of understanding. Creative covers several aspects of the Development Commentary and the task itself such as:</p>
+<ul>
+<li>The implementation of original approaches and problem solving through research.</li>
+<li>The combining of several ideas into a cohesive and well though-out outcome.</li>
+<li>The use of advanced techniques and ideas.</li>
+</ul>
+<h4 id="technical">Technical</h4>
+<p>Technical is based on the overall competency demonstrated through your final outcome. Bugs and issues can affect this marking criteria. You are encouraged to test and ensure the highest quality when approaching tasks. Technical covers several aspects of the task itself:</p>
+<ul>
+<li>The overall quality of implementation and the outcome.</li>
+<li>The absence of major bugs which hinder functionality.</li>
+<li>The execution of the build.</li>
+</ul>
+
+</body>
+</html>
